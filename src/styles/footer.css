@@ -1,0 +1,219 @@
+/* ==========================================================================
+   5. FOOTER + BACK TO TOP
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  background-color: var(--ivory);
+  background-image: var(--noise);
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3.5vw, 48px);
+  padding-block: clamp(56px, 7vw, 88px) clamp(32px, 4vw, 48px);
+}
+
+.footer-col h2 {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.footer-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0 3px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+  transition: color 0.3s;
+}
+
+.footer-link svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.footer-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: var(--underline) center / 100% 100% no-repeat;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.footer-link:hover {
+  color: var(--orange-deep);
+}
+
+.footer-link:hover::after {
+  transform: scaleX(1);
+}
+
+.f-brand .logo {
+  position: static;
+  transform: none;
+  padding: 0;
+}
+
+.f-brand .logo-mark {
+  width: 30px;
+  height: 30px;
+}
+
+.f-brand .logo-word {
+  font-size: 30px;
+}
+
+.f-brand p {
+  max-width: 320px;
+  margin-top: 22px;
+  font-size: 16px;
+}
+
+.f-doodle {
+  width: 132px;
+  margin-top: 30px;
+  overflow: visible;
+  color: var(--ink);
+}
+
+.f-doodle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.f-doodle .accent {
+  stroke: var(--orange);
+}
+
+.footer-bottom {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 24px 28px;
+  font-size: 14.5px;
+}
+
+.footer-bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 8px;
+  background: var(--rule) center / 100% 100% no-repeat;
+}
+
+.footer-bottom a {
+  color: var(--ink);
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.footer-bottom a:hover {
+  color: var(--orange-deep);
+}
+
+/* ---------------------------------------------------------- Back to top */
+.to-top {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: calc(clamp(16px, 3vw, 32px) + env(safe-area-inset-bottom));
+  z-index: 80;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--ivory);
+  background-image: var(--pill-ink);
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out),
+    visibility 0s linear 0.4s,
+    color 0.3s;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out),
+    visibility 0s,
+    color 0.3s;
+}
+
+.to-top:hover {
+  color: var(--orange-deep);
+}
+
+.to-top:active {
+  transform: scale(0.94);
+}
+
+.to-top svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ------------------------------------------------------------ Responsive */
+@media (max-width: 1023px) {
+  .footer-main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .f-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+
+  .f-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-link {
+    font-size: 15px;
+  }
+}
