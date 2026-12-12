@@ -18,12 +18,10 @@ export const site = {
 };
 
 export const links = {
-  /** Destination for the Explore Projects actions from the landing page. */
-  exploreProjects: "/forgedigital/index2.html",
+  /** Focusforge product site. */
+  focusForge: "https://focus.forgedigital.online",
   /** Community invite link (WhatsApp / Telegram / Discord…). Used by every "Join" action. */
   joinCommunity: "",
-  /** Focus Forge product page. Used by "Explore Focus Forge". */
-  focusForge: "",
   /** Official contact address, without "mailto:". TODO: replace before launch. */
   contactEmail: "",
   legal: { privacy: "", terms: "", refund: "" },

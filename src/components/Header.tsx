@@ -1,17 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { links, site, socials } from "../config";
-import { useActiveSection, useScrolled } from "../hooks/useMotion";
+import { useScrolled } from "../hooks/useMotion";
 import { cx, SmartLink, Tear } from "./ui";
 import Logo from "./Logo";
 import { IconInstagram, IconLinkedIn, IconX, IconYouTube } from "./Icons";
-
-const NAV_ITEMS = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "focus-forge", label: "Focus Forge" },
-] as const;
-
-const NAV_IDS: readonly string[] = NAV_ITEMS.map((item) => item.id);
 
 const SOCIAL_ICONS: Record<string, React.JSX.Element> = {
   instagram: <IconInstagram />,
@@ -36,14 +28,13 @@ function SocialLinks(): React.JSX.Element {
 
 export default function Header(): React.JSX.Element {
   const scrolled = useScrolled(12);
-  const active = useActiveSection(NAV_IDS);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
 
   useEffect(() => {
-    if (open) firstLinkRef.current?.focus({ preventScroll: true });
+    if (open) menuRef.current?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
   }, [open]);
 
   useEffect(() => {
@@ -98,19 +89,12 @@ export default function Header(): React.JSX.Element {
           </a>
 
           <div className="header-right">
-            <nav className="header-nav" aria-label="Primary">
-              {NAV_ITEMS.map((item) => (
-                <a key={item.id} className={cx("nav-link", active === item.id && "is-active")} href={`#${item.id}`} aria-current={active === item.id ? "true" : undefined}>
-                  {item.label}
-                </a>
-              ))}
-            </nav>
             <div className="header-actions">
               <SmartLink className="btn btn-sm btn-dark" href={links.joinCommunity} fallback="#pricing">
                 Join Us
               </SmartLink>
-              <a className="btn btn-sm btn-travel" href={links.exploreProjects}>
-                Explore Projects <ArrowSmall />
+              <a className="btn btn-sm btn-travel" href={links.focusForge}>
+                Focusforge <ArrowSmall />
               </a>
             </div>
             <SmartLink className="btn btn-sm btn-dark header-join" href={links.joinCommunity} fallback="#pricing">
@@ -120,36 +104,19 @@ export default function Header(): React.JSX.Element {
         </div>
       </header>
 
-      <div id="mobile-menu" className={cx("menu-panel", open && "is-open")} role="dialog" aria-modal="true" aria-label="Site menu" inert={!open}>
-        <nav className="menu-nav" aria-label="Mobile">
-          {NAV_ITEMS.map((item, index) => (
-            <a
-              key={item.id}
-              ref={index === 0 ? firstLinkRef : undefined}
-              className={cx("menu-link", active === item.id && "is-active")}
-              style={{ "--i": index } as React.CSSProperties}
-              href={`#${item.id}`}
-              onClick={close}
-            >
-              <span className="hand" aria-hidden="true">
-                0{index + 1}
-              </span>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <div className="menu-actions" style={{ "--i": 3 } as React.CSSProperties}>
+      <div ref={menuRef} id="mobile-menu" className={cx("menu-panel", open && "is-open")} role="dialog" aria-modal="true" aria-label="Site menu" inert={!open}>
+        <div className="menu-actions" style={{ "--i": 0 } as React.CSSProperties}>
           <SmartLink className="btn btn-dark btn-block" href={links.joinCommunity} fallback="#pricing" onClick={close}>
             Join Us
           </SmartLink>
-          <a className="btn btn-line btn-block" href={links.exploreProjects} onClick={close}>
-            Explore Projects
+          <a className="btn btn-line btn-block" href={links.focusForge} onClick={close}>
+            Focusforge
           </a>
         </div>
-        <div className="menu-socials" style={{ "--i": 4 } as React.CSSProperties}>
+        <div className="menu-socials" style={{ "--i": 1 } as React.CSSProperties}>
           <SocialLinks />
         </div>
-        <p className="menu-foot" style={{ "--i": 5 } as React.CSSProperties}>
+        <p className="menu-foot" style={{ "--i": 2 } as React.CSSProperties}>
           {site.motto}
         </p>
         <Tear className="menu-tear" color="var(--ivory)" variant="rough" flip />
