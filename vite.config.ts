@@ -19,7 +19,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, "index.html"),
-        explore: path.resolve(__dirname, "forgedigital/index2.html"),
+        explore: path.resolve(__dirname, "focusforge/index2.html"),
       },
     },
   },
