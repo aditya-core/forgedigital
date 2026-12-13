@@ -374,6 +374,51 @@ p {
   background-color: rgba(32, 32, 29, 0.07);
 }
 
+.btn-focusforge::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #071a30;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.06) 34%, transparent 58%),
+    linear-gradient(135deg, #377ec0 0%, #174b7f 44%, #071a30 100%);
+  background-size: 10px 10px, 10px 10px, 100% 100%, 100% 100%;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.38s steps(14, end);
+}
+
+.btn-focusforge.btn:hover,
+.btn-focusforge.btn:focus-visible {
+  color: #fff;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: 4px 4px 0 #051326;
+}
+
+.btn-focusforge:hover::before,
+.btn-focusforge:focus-visible::before {
+  clip-path: inset(0);
+}
+
+body.dark-mode .btn-focusforge.btn:hover,
+body.dark-mode .btn-focusforge.btn:focus-visible {
+  color: #111;
+  box-shadow: 4px 4px 0 #8e989e;
+}
+
+body.dark-mode .btn-focusforge:hover::before,
+body.dark-mode .btn-focusforge:focus-visible::before {
+  background-color: #f4f1ea;
+  background-image:
+    linear-gradient(rgba(17, 17, 17, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.1) 1px, transparent 1px),
+    linear-gradient(180deg, #fff, #e9e6de);
+}
+
 /* Text link with a hand-drawn underline */
 .btn-text {
   min-height: 44px;

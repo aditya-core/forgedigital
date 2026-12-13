@@ -133,7 +133,7 @@ export default function Hero(): React.JSX.Element {
             <a className="btn btn-dark" href="#pricing">
               Get Started <Arrow />
             </a>
-            <a className="btn btn-line" href={links.focusForge}>
+            <a className="btn btn-line btn-focusforge" href={links.focusForge}>
               Focusforge <Arrow />
             </a>
           </div>

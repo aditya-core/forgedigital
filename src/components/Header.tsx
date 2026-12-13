@@ -93,7 +93,7 @@ export default function Header(): React.JSX.Element {
               <SmartLink className="btn btn-sm btn-dark" href={links.joinCommunity} fallback="#pricing">
                 Join Us
               </SmartLink>
-              <a className="btn btn-sm btn-travel" href={links.focusForge}>
+              <a className="btn btn-sm btn-travel btn-focusforge" href={links.focusForge}>
                 Focusforge <ArrowSmall />
               </a>
             </div>
@@ -109,7 +109,7 @@ export default function Header(): React.JSX.Element {
           <SmartLink className="btn btn-dark btn-block" href={links.joinCommunity} fallback="#pricing" onClick={close}>
             Join Us
           </SmartLink>
-          <a className="btn btn-line btn-block" href={links.focusForge} onClick={close}>
+          <a className="btn btn-line btn-block btn-focusforge" href={links.focusForge} onClick={close}>
             Focusforge
           </a>
         </div>
