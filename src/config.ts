@@ -19,7 +19,7 @@ export const site = {
 
 export const links = {
   /** Focusforge product site. */
-  focusForge: "https://focus.forgedigital.online",
+  focusForge: import.meta.env.DEV ? "/focusforge/index2.html" : "https://focus.forgedigital.online",
   /** Community invite link (WhatsApp / Telegram / Discord…). Used by every "Join" action. */
   joinCommunity: "",
   /** Official contact address, without "mailto:". TODO: replace before launch. */
